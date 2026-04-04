@@ -5,23 +5,17 @@ import { EmptyMessage } from "../EmptyMessage/EmptyMessage.jsx";
 import { Container } from "../Container/Container.jsx";
 import { RestoreButton } from "../RestoreButton/RestoreButton.jsx";
 import { useSelector } from "react-redux";
+import {
+  selectFilteredContacts,
+  selectLastDeletedContact,
+} from "../../redux/selectors.js";
 
 export const ContactList = () => {
-  const allContacts = useSelector((state) => state.contacts.contacts);
-  console.log(allContacts);
-  const lastDeletedContact = useSelector(
-    (state) => state.contacts.lastDeletedContact
-  );
-  const filter = useSelector((state) => state.filter);
+  const lastDeletedContact = useSelector(selectLastDeletedContact);
 
-  const contacts = filter
-    ? allContacts.filter((cont) =>
-        cont.name.toLowerCase().includes(filter.toLowerCase())
-      )
-    : allContacts;
+  const contacts = useSelector(selectFilteredContacts);
 
   console.log(contacts);
-
   return (
     <Container>
       <Wrapper>

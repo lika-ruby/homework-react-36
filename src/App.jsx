@@ -6,13 +6,13 @@ import { GlobalStyle } from "./GlobalStyles.js";
 import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { Main } from "./App.js";
-import { getContacts } from "./redux/selectors.js";
+import { selectContacts } from "./redux/selectors.js";
 import { fetchContacts } from "./redux/operations.js";
 
 export const App = () => {
   const dispatch = useDispatch();
 
-  const { isLoading, error } = useSelector(getContacts);
+  const { isLoading, error } = useSelector(selectContacts);
 
   useEffect(() => {
     dispatch(fetchContacts());
